@@ -1,0 +1,21 @@
+DECLARE
+    num NUMBER := 153;
+    temp NUMBER;
+    rem NUMBER;
+    sum NUMBER := 0;
+BEGIN
+    temp := num;
+
+    WHILE temp > 0 LOOP
+        rem := MOD(temp, 10);
+        sum := sum + rem * rem * rem;
+        temp := FLOOR(temp / 10);
+    END LOOP;
+
+    IF sum = num THEN
+        DBMS_OUTPUT.PUT_LINE(num || ' is Armstrong');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE(num || ' is Not Armstrong');
+    END IF;
+END;
+/

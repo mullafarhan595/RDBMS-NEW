@@ -1,0 +1,19 @@
+declare
+ cursor c1(d number) is select dept_id from dept where dept_id=&de;
+ de number;
+ eid number;
+ n varchar2(30);
+ s number; 
+begin
+ eid:=&eid;
+ n:='&n';
+ s:=&s;
+ open c1(de);
+ fetch c1 into de;
+ if c1%found then
+ insert into emp values(eid,n,s,de);
+ else
+ dbms_output.put_line('dept number' || de ||'does NOT exist');
+ end if;
+ close c1;
+end;

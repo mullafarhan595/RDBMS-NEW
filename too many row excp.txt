@@ -1,0 +1,10 @@
+declare 
+vsal number(10);
+begin
+select sal into vsal from emp;
+dbms_output.put_line(vsal);
+exception
+when too_many_rows then
+dbms_output.put_line('not return more rows or values');
+end;
+/

@@ -1,0 +1,8 @@
+create or replace function fun_multi(x int, y int)
+return int
+is
+z int;
+begin
+z:=x*y;
+return(z);
+end fun_multi;

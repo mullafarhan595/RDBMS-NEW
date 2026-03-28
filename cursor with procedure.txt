@@ -1,0 +1,19 @@
+create or replace procedure emp_proc
+as
+ cursor c1 is select *from emp;
+ a emp%rowtype;
+ begin
+ open c1;
+ loop
+ fetch c1 into a;
+ exit when (c1%notfound);
+ dbms_output.put_line(a.eid ||' ' ||a.ename || ' ' || a.salary);
+ end loop;
+ close c1;
+ end;
+/
+
+
+Procedure is created
+Then call /execute procedure
+Exec emp_proc

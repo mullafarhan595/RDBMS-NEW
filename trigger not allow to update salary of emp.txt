@@ -1,0 +1,10 @@
+create or replace trigger emp_salary
+ after update of salary on emp
+declare
+ n number;
+ begin
+ n:=extract(day from sysdate);
+ if n between 28 and 31 then
+ raise_application_error(-20100,'Can not update salary of employee');
+ end if;
+ end;

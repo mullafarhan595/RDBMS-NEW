@@ -1,0 +1,23 @@
+create or replace package math_pow
+as
+ procedure squ(n number);
+ procedure cube(n number);
+end;
+/
+
+create or replace package body math_pow
+as
+ procedure squ(n in number)
+ is
+ begin
+ dbms_output.put_line('Square is '|| (n*n));
+ end;
+ procedure cube(n in number)
+ is
+ begin
+ dbms_output.put_line('Cube is '|| (n*n*n));
+ end;
+end;
+/
+SQL> exec math_pow.squ(4);
+Square is 16

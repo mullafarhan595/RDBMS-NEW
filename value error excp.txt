@@ -1,0 +1,10 @@
+declare
+z number(10);
+begin
+z:= '&x'+'&y';
+dbms_output.put_line(z);
+exception
+when value_error then
+dbms_output.put_line('Enter proper data only ');
+end;
+/

@@ -1,0 +1,50 @@
+1) create table ddl _opt for DDL trigger
+create table ddl_opt
+ (
+ ddl_date date,
+ ddl_user varchar2(15),
+ ddl_created varchar2(15),
+ object_name varchar2(15),
+ ddl_operation varchar2(15)
+ );
+
+ 2) create trigger 
+ create or replace trigger ddl_trigger
+ after ddl on SCHEMA
+ begin
+ insert into ddl_opt values(
+ sysdate ,
+ sys_context('USERENV','current_user'),
+ ora_dict_obj_type,
+ ora_dict_obj_name,
+ ora_sysevent);
+ end;
+
+3) peform create/alter/drop opeatration on database then check ddl_opt table
+// DDL trigger for only for create
+create or replace trigger create_trigger1
+after create on Database
+begin
+ insert into ddl_opt values(
+sysdate,
+sys_context('USERENV','CURRENT_USER'),
+'table',
+ora_dict_obj_name,
+'Create');
+end;
+create or replace view vw_std
+ as
+select * from std;
+
+
+//DDl trigger for only drop
+create or replace trigger drop_trigger
+after drop on Database
+begin
+ insert into ddl_opt values(
+sysdate,
+sys_context('USERENV','CURRENT_USER'),
+'table',
+ora_dict_obj_name,
+'drop');
+end;

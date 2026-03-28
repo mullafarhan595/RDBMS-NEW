@@ -1,0 +1,9 @@
+create or replace trigger checkdept
+before insert or update on dept
+for each row
+begin
+ UNIT 2.6 Trigger
+ if:new.dept_id<10 then
+ raise_application_error(-20001,'Dept is is not allowed less than 10');
+ end if;
+end;

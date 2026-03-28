@@ -1,0 +1,14 @@
+declare
+a number(2);
+b number(2);
+c number(2);
+begin
+a:=&a;
+b:=&b;
+c:=a/b;
+dbms_output.put_line(c);
+exception
+when zero_divide then
+dbms_output.put_line('b can’t be declare zero');
+end;
+/

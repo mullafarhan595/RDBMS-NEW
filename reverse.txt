@@ -1,0 +1,17 @@
+DECLARE
+    num NUMBER := 1234;
+    temp NUMBER;
+    rem NUMBER;
+    rev NUMBER := 0;
+BEGIN
+    temp := num;
+
+    WHILE temp > 0 LOOP
+        rem := MOD(temp, 10);
+        rev := rev * 10 + rem;
+        temp := FLOOR(temp / 10);
+    END LOOP;
+
+    DBMS_OUTPUT.PUT_LINE('Reverse is: ' || rev);
+END;
+/

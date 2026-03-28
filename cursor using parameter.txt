@@ -1,0 +1,11 @@
+declare
+cursor c1(c number) is select deptname from dept where depid=c;
+ a dept.deptname%type;
+ n number;
+Begin
+ n:=&n;
+ open c1(n);
+ fetch c1 into a;
+ dbms_output.put_line(a);
+close c1;
+end;

@@ -1,0 +1,9 @@
+Declare
+No number:=&no;
+Begin
+If mod(no,2)=0 then
+Dbms_output.put_line(' the no is even no');
+Else
+Dbms_output.put_line(' the no is odd no');
+End if;
+End;

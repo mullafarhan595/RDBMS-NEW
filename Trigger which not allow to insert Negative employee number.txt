@@ -1,0 +1,7 @@
+create or replace trigger emp_stat
+before insert on emp
+ begin
+ if :new.empid <0 then
+ raise_application_error(-20005,'Negatvier employee is not allowed');
+ end if;
+ end;

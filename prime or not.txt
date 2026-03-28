@@ -1,0 +1,21 @@
+Declare
+A number:=&no;
+B number;
+C number:=0;
+I number:=1;
+Begin
+Loop
+Exit when i> a;
+B:=mod(a,i);
+If b=0 then
+C:=c+1;
+End if;
+I:=i+1;
+End loop;
+If c=2 then
+Dbms_output.put_line('prime');
+Else
+Dbms_output.put_line('not prime');
+End if;
+End;
+/

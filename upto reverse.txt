@@ -1,0 +1,21 @@
+DECLARE
+    n NUMBER := 10;
+    num NUMBER;
+    temp NUMBER;
+    rem NUMBER;
+    rev NUMBER;
+BEGIN
+    FOR num IN 1..n LOOP
+        temp := num;
+        rev := 0;
+
+        WHILE temp > 0 LOOP
+            rem := MOD(temp, 10);
+            rev := rev * 10 + rem;
+            temp := FLOOR(temp / 10);
+        END LOOP;
+
+        DBMS_OUTPUT.PUT_LINE('Reverse of ' || num || ' = ' || rev);
+    END LOOP;
+END;
+/

@@ -1,0 +1,23 @@
+DECLARE
+    n NUMBER := 500;
+    num NUMBER;
+    temp NUMBER;
+    rem NUMBER;
+    sum NUMBER;
+BEGIN
+    FOR num IN 1..n LOOP
+        temp := num;
+        sum := 0;
+
+        WHILE temp > 0 LOOP
+            rem := MOD(temp, 10);
+            sum := sum + rem * rem * rem;
+            temp := FLOOR(temp / 10);
+        END LOOP;
+
+        IF sum = num THEN
+            DBMS_OUTPUT.PUT_LINE(num || ' is Armstrong');
+        END IF;
+    END LOOP;
+END;
+/

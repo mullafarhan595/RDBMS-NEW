@@ -1,0 +1,9 @@
+Create or replace procedure proc_ename(veno number)
+Is
+vename varchar2(10);
+vsal number(10);
+begin
+select ename,sal into vename,vsal from emp where eno=veno;
+dbms_output.put_line('Name of emp:'|| vename || 'salary: '|| vsal);
+end proc_ename;
+/

@@ -1,0 +1,15 @@
+declare 
+cursor c1 is select * from emp;
+I emp%rowtype;
+Begin
+Loop
+Fetch c1 into I;
+Exit when c1%notfound;
+dbms_output.put_line(i.ename||' '||i.sal);
+end loop;
+close c1;
+exception
+when invalid_cursor then
+dbms_output.put_line('First we must open the cursor');
+end;
+/

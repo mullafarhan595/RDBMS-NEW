@@ -1,0 +1,17 @@
+create or replace function cal(a in number,b in number,c in char) 
+return number
+is 
+r number;
+begin
+if(c='+') then
+r:=a+b;
+elsif(c='*') then
+r:=a*b;
+elsif (c='-') then
+r:=a-b;
+else 
+r:=a/b;
+end if;
+return(r);
+end cal;
+/

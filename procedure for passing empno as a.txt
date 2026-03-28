@@ -1,0 +1,8 @@
+create or replace procedure proc_ename (veno int)
+is
+vename varchar2(20);
+begin
+select ename into vename from emp where eno=veno;
+dbms_output.put_line('Name of emp number: '|| veno || 'is : ' || vename);
+end proc_ename;
+/

@@ -1,0 +1,11 @@
+declare 
+vename varchar2(10);
+vsal number(10);
+begin
+select ename,sal into vename,vsal from emp where eno=&no;
+dbms_output.put_line(vename || ' ' || vsal);
+exception
+when no_data_found then
+dbms_output.put_line('Emp number does not exists');
+end;
+/

@@ -1,0 +1,20 @@
+First create a tble:
+Create table circle (radius number, pi number(3,2),area number);
+
+create or replace procedure proc_circle
+is
+a number;
+pi constant number:=3.14;
+begin
+for r in 1..20
+loop
+a:=pi*r*r;
+insert into circle values(r,pi,a);
+end loop;
+dbms_output.put_line('Insertion Completed');
+end proc_circle;
+/
+
+
+Select * from circle --Run this query before procedure is executed.
+After executing procedure records are inserted into circle table.

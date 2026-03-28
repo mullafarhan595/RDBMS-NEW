@@ -1,0 +1,7 @@
+Begin
+Insert into emp(eno,sal) values(1,’abc’);
+exception
+when invalid_number then
+dbms_output.put_line('Insert proper Data only');
+end;
+/

@@ -1,0 +1,19 @@
+create or replace function fun_gross_sal (veno number)
+return number
+is
+vsal number;
+gross number;
+hra number;
+da number;
+pf number;
+begin
+select sal into vsal from emp where eno=veno;
+hra:=vsal*0.1;
+da:=vsal*0.2;
+pf:=vsal*0.1;
+gross:= vsal + hra + da-pf; 
+return gross;
+end;
+/
+Execution: select fun_gross_sal(3) from dual;
+Output: 9000

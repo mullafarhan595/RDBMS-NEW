@@ -1,0 +1,14 @@
+declare 
+ checkage Exception;
+ a number;
+begin
+ a:=&a;
+ if(a<18) then
+ raise checkage;
+ end if;
+ Dbms_output.put_line('Your are eligiable for vote');
+ Exception
+ when checkage then
+ dbms_output.put_line('User Defined exception for bellow 18 years age');
+end; 
+/

@@ -1,0 +1,46 @@
+ Cursor Using loops
+ Cursor using simple loop
+ Declare
+A item%rowtype;
+ UNIT 2.5 Cursor
+ cursor c1 is
+ select * from item ;
+begin
+ open c1 ;
+ loop
+ fetch c1 into A;
+ exit when c1%notfound ;
+ dbms_output.put_line(A.itemid|| ' ' ||A.name);
+ end loop;
+ close c1;
+end;
+
+-----------------------------------------------------------------------------------------------------
+
+ Cursor using while loop
+ declare
+ cursor c1 is select * from std;
+ a std%rowtype;
+ begin
+ open c1;
+ fetch c1 into a;
+ dbms_output.put_line(a.rollno ||' ' ||a.name ||' ' || a.address||' ' ||a.mno);
+ while c1%found loop
+ fetch c1 into a;
+ exit when not c1%found;
+ dbms_output.put_line(a.rollno ||' ' ||a.name ||' ' || a.address||' ' ||a.mno);
+ end loop;
+ close c1;
+ end;
+-----------------------------------------------------------------------------------------------------
+
+ Cursor using for loop
+declare 
+ cursor c1 is select * from std;
+ a std%rowtype;
+ begin
+ for a in c1 loop
+ dbms_output.put_line(a.rollno ||' ' ||a.name ||' ' || a.address||' ' 
+||a.mno);
+ end loop;
+ end;

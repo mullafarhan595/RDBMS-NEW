@@ -1,0 +1,8 @@
+create or replace trigger del_dept
+before delete on dept
+for each row
+ begin
+ if:old.dept_id=1 then
+ raise_application_error(-20002,'Dept 40 is not allowed to delete');
+ end if;
+ end;

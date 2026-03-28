@@ -1,0 +1,13 @@
+Declare
+A item%rowtype;
+cursor c1 is
+select * from item ;
+begin
+open c1 ;
+loop
+fetch c1 into A;
+exit when c1%notfound ;
+dbms_output.put_line(A.itemid|| ' ' ||A.name);
+end loop;
+close c1;
+end;

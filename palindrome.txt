@@ -1,0 +1,21 @@
+DECLARE
+    num NUMBER := 121;
+    temp NUMBER;
+    rem NUMBER;
+    rev NUMBER := 0;
+BEGIN
+    temp := num;
+
+    WHILE temp > 0 LOOP
+        rem := MOD(temp, 10);
+        rev := rev * 10 + rem;
+        temp := FLOOR(temp / 10);
+    END LOOP;
+
+    IF rev = num THEN
+        DBMS_OUTPUT.PUT_LINE(num || ' is Palindrome');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE(num || ' is Not Palindrome');
+    END IF;
+END;
+/

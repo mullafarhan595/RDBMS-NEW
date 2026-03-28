@@ -1,0 +1,8 @@
+Create or replace procedure proc_dept(vdno in number, vdname in 
+varchar2, vloc varchar2)
+is 
+begin
+insert into dept values(vdno, vdname, vloc);
+dbms_output.put_line('Record inserted through Procedure');
+end;
+/

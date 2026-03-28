@@ -1,0 +1,24 @@
+create table log_table1(
+log_id number primary key,
+log_date date,
+log_object_type varchar2(15));
+
+create sequence my start with 1 increment by 1
+create or replace trigger trig_audit
+after INSERT OR DELETE OR UPDATE ON std
+for each row
+declare
+ a varchar2(15);
+begin
+ if INSERTING THEN 
+ a:='INSERT';
+ elsif DELETING THEN 
+ a:='DELETE';
+elsif UPDATING THEN 
+ a:='UPDATE';
+ end if;
+ insert into log_table1 values(
+ my1.nextval,
+ systimestamp,
+ a);
+end;

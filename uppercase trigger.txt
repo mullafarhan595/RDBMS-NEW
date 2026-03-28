@@ -1,0 +1,7 @@
+create or replace trigger upper_case
+before
+ insert on emp
+for each row
+begin
+ :new.name:=upper(:new.name);
+end;

@@ -1,0 +1,22 @@
+declare
+ a std%rowtype; 
+ b marks%rowtype;
+ cursor c1 is select * from std;
+ cursor c2 is select * from marks;
+ Begin
+ open c1;
+ open c2;
+ dbms_output.put_line('Rollno' 
+||chr(9)||'Name'||chr(9)||'Address'||chr(9)||'Subject'||chr(9)||'Subject'||chr(9) 
+||'Subject'||chr(9)||'Percentage');
+ loop
+ fetch c1 into a;
+ fetch c2 into b;
+ exit when (c1%notfound);
+ exit when (c2%notfound);
+ dbms_output.put_line(a.rollno || ' ' ||a.name ||' ' ||a.address||' '||b.sub1||' ' 
+||b.sub2||' ' ||b.sub3||' '||b.per);
+ end loop; 
+ close c2;
+ close c1;
+ end;

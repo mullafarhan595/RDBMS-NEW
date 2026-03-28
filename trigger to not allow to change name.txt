@@ -1,0 +1,7 @@
+create or replace trigger up_name
+ before
+ update of name on emp
+ for each row
+ begin
+ raise_application_error(-20003,'Name can not be updated');
+ end;

@@ -1,0 +1,11 @@
+create or replace procedure square(n in number,result OUT number)
+as
+ begin
+ result:=n*n;
+ end;
+declare
+ans number;
+begin
+ square(12,ans);
+ dbms_output.put_line('Square of number is '||ans);
+end;

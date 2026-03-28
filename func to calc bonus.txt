@@ -1,0 +1,17 @@
+create or replace function f_bonus( s emp.salary%type) 
+return number
+is 
+b number;
+begin
+if(s>=1000) then
+b:=0.05*s;
+elsif(s>=2000 and s<3000) then
+b:=0.10*s;
+elsif (s>=3000 and s<5000) then
+b:=0.15*s;
+else 
+b:=0.25*s;
+end if;
+return(b);
+end f_bonus;
+/

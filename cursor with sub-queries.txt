@@ -1,0 +1,11 @@
+declare
+ cursor c1 is select ename,salary from emp where salary =(select 
+max(salary) from emp where salary <(select max(salary) from emp));
+ a emp.ename%type;
+ b emp.salary%type;
+ begin
+ open c1;
+ fetch c1 into a,b;
+ dbms_output.put_line(a ||' ' ||b);
+ close c1;
+ end;

@@ -1,0 +1,14 @@
+declare
+e emp.empid%type; 
+n emp.empname%type;
+d dept.deptname%type;
+ cursor c1 is select e.empid,d.deptname,e.empname from emp e join dept d on 
+e.depid=d.depid;
+ Begin
+ open c1;
+ loop
+ fetch c1 into e,d,n;
+ exit when (c1%notfound);
+ dbms_output.put_line(e||' ' ||n||' '|| d); 
+ end loop; 
+ end;

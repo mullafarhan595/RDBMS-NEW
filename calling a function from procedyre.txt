@@ -1,0 +1,5 @@
+create or replace procedure proc_fun_multi ( x1 int, x2 int, x3 OUT int)
+is
+begin
+x3:=fun_multi(x1,x2);
+end proc_fun_multi;

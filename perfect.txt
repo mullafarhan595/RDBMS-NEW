@@ -1,0 +1,18 @@
+DECLARE
+    num NUMBER := 28;
+    i NUMBER;
+    sum NUMBER := 0;
+BEGIN
+    FOR i IN 1..num-1 LOOP
+        IF MOD(num, i) = 0 THEN
+            sum := sum + i;
+        END IF;
+    END LOOP;
+
+    IF sum = num THEN
+        DBMS_OUTPUT.PUT_LINE(num || ' is Perfect Number');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE(num || ' is Not Perfect Number');
+    END IF;
+END;
+/

@@ -1,0 +1,23 @@
+create or replace procedure proc_salbonus(veno emp.eno%type)
+is
+vsal number;
+b number;
+fsal number;
+begin
+select sal into vsal from emp where eno=veno;
+dbms_output.put_line('------------------------------------------------');
+dbms_output.put_line('Given emp number: ' || veno);
+dbms_output.put_line('Salary : ' || vsal);
+dbms_output.put_line('------------------------------------------------');
+if (vsal>=5000) then
+b:=0.20*vsal;
+else
+b:=0.10*vsal;
+end if;
+fsal:=b+vsal;
+Procedure in PL/SQL
+
+dbms_output.put_line('Bonus Amount: ' || b);
+dbms_output.put_line(' Final Salary : ' || fsal);
+end proc_salbonus;
+/

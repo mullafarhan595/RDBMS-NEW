@@ -1,0 +1,39 @@
+create or replace package emps
+as
+ procedure emp_name;
+ function cal_bonus(s number) return number;
+end;
+
+create or replace package body emps
+as
+ procedure emp_name 
+ as
+ e number;
+ n varchar2(30);
+ s number;
+ ans number;
+ Begin
+ e:=&e;
+ select ename,salary into n,s from emp where eid=e;
+ ans:=cal_bonus(s);
+ dbms_output.put_line('Emp Name is ' ||n); 
+ dbms_output.put_line('Emp salary is ' ||s);
+ dbms_output.put_line('Emp bonus is ' ||ans);
+ end emp_name;
+function cal_bonus( s in number)
+ return number
+ as
+ b number;
+ Begin 
+ if(s>=10000 and s<20000) then
+ b:=s*0.30;
+ elsif (s>=20000 and s<30000) then
+ b:=s*0.20;
+ end if;
+ return b;
+ end cal_bonus;
+end;
+/
+
+Call procedure using package
+exec emps.emp_name;

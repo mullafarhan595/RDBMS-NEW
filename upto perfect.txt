@@ -1,0 +1,21 @@
+DECLARE
+    n NUMBER := 1000;
+    num NUMBER;
+    i NUMBER;
+    sum NUMBER;
+BEGIN
+    FOR num IN 1..n LOOP
+        sum := 0;
+
+        FOR i IN 1..num-1 LOOP
+            IF MOD(num, i) = 0 THEN
+                sum := sum + i;
+            END IF;
+        END LOOP;
+
+        IF sum = num THEN
+            DBMS_OUTPUT.PUT_LINE(num || ' is Perfect Number');
+        END IF;
+    END LOOP;
+END;
+/
